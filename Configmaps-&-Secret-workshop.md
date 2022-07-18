@@ -269,3 +269,8 @@ curl demo-ingress-basic-auth.default.svc.cluster.local
 curl -k  https://$ip/ -H 'Host: foo.bar.com' -u 'foo:qweasdzxc'
 curl -v -k -u 'foo:qweasdzxc' --resolve foo.bar.com:443:$ip https://foo.bar.com
 ```
+Посмотреть что происходит в ingress
+```
+kubectl logs -f -n ingress-nginx  -l app.kubernetes.io/name=ingress-nginx
+```
+
