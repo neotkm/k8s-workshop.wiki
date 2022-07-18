@@ -126,7 +126,7 @@ kubectl edit cm app-config-immutable
 #### Используем configmap в качестве источника переменных окружения в pod  
 Создаем pod, подключаем все содержимое configmap, в контейнере будет выполнено `command:  ["/bin/sh", "-c", "env"]` 
 ```
-kubectl apply -f demo-configmap-pod-1.yaml
+kubectl apply -f https://raw.githubusercontent.com/neotkm/k8s-workshop/main/configmaps-secrets/demo-configmap-pod-1.yaml
 ```
 Смотрим лог pod`а
 ```
@@ -134,7 +134,7 @@ kubectl logs -f demo-cm-env-pod-1
 ```
 Создаем pod, прокидываем из configmap только ключ database-name, в контейнере будет выполнено `command:  ["/bin/sh", "-c", "env"]`
 ```
-kubectl apply -f demo-configmap-pod-2.yaml
+kubectl apply -f https://raw.githubusercontent.com/neotkm/k8s-workshop/main/configmaps-secrets/demo-configmap-pod-2.yaml
 ```
 Смотрим лог pod`а
 ```
@@ -153,7 +153,7 @@ kubectl get cm app-config-cmd -o yaml
 ```
 Создаем pod, в контейнере будет выполнено `command: ["/bin/sh", "-c", "$(STARTUP_COMMAND)"]`
 ```
-kubectl apply -f demo-configmap-pod-4.yaml
+kubectl apply -f https://raw.githubusercontent.com/neotkm/k8s-workshop/main/configmaps-secrets/demo-configmap-pod-4.yaml
 ```
 Смотрим лог pod`а
 ```
@@ -171,7 +171,7 @@ kubectl get cm app-config-volume -o yaml
 ```
 Создаем pods
 ```
-kubectl apply -f demo-configmap-pod-5.yaml
+kubectl apply -f https://raw.githubusercontent.com/neotkm/k8s-workshop/main/configmaps-secrets/demo-configmap-pod-5.yaml
 ```
 Смотрим логи pod`s
 ```
@@ -192,7 +192,7 @@ kubectl get cm app-config-volume-2 -o yaml
 ```
 Создаем pods
 ```
-kubectl apply -f demo-configmap-pod-6.yaml
+kubectl apply -f https://raw.githubusercontent.com/neotkm/k8s-workshop/main/configmaps-secrets/demo-configmap-pod-6.yaml
 ```
 Заходим в shell контейнера
 ```
@@ -229,7 +229,7 @@ cat /etc/config
 #### Проверяем поведение pod при отсутствующем configmap и опции `optional`  
 Создаем pods, в одном `optional: true`, в другом `optional: false`  
 ```
-kubectl apply -f demo-configmap-pod-3.yaml
+kubectl apply -f https://raw.githubusercontent.com/neotkm/k8s-workshop/main/configmaps-secrets/demo-configmap-pod-3.yaml
 ```
 Проверяем их состояние  
 ```
@@ -258,7 +258,7 @@ kubectl create secret tls foo-secret --key nginx-selfsigned.key --cert nginx-sel
 ```
 Применяем манифест
 ```
-kubectl apply -f demo-ingress-basic-auth-ssl.yaml
+kubectl apply -f https://raw.githubusercontent.com/neotkm/k8s-workshop/main/configmaps-secrets/demo-ingress-basic-auth-ssl.yaml
 ```
 Запускаем pod, из которого будем проводить проверку работы авторизации и ssl
 ```
