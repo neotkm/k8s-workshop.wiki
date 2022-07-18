@@ -236,6 +236,7 @@ kubectl apply -f https://raw.githubusercontent.com/neotkm/k8s-workshop/main/conf
 kubectl get po -n default
 ```
 
+***
 ### Secrets
 #### IngressNginx + basic-auth + ssl + Secret
 Закрываем веб приложение c помощью "Basic" HTTP authentication
