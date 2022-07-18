@@ -236,3 +236,35 @@ kubectl apply -f demo-configmap-pod-3.yaml
 kubectl get po -n default
 ```
 
+### Secrets
+#### IngressNginx + basic-auth + ssl + Secret
+Закрываем веб приложение c помощью "Basic" HTTP authentication
+
+Создаем файл, с логином / паролем. Имя файла должно быть именно auth:
+```
+htpasswd -c auth foo
+```
+Создаем из этого файла Secret:
+```
+kubectl create secret generic basic-auth --from-file=auth
+```
+Генерируем самоподписанный сертификат
+```
+openssl req -x509 -nodes -days 365 -newkey rsa:2048 -keyout nginx-selfsigned.key -out nginx-selfsigned.crt -subj "/CN=foo.bar.com/O=foo.bar.com" -addext "subjectAltName = DNS:foo.bar.com"
+```
+Создаем из него секрет
+```
+kubectl create secret tls foo-secret --key nginx-selfsigned.key --cert nginx-selfsigned.crt
+```
+Применяем манифест
+```
+kubectl apply -f demo-ingress-basic-auth-ssl.yaml
+```
+Запускаем pod, из которого будем проводить проверку работы авторизации и ssl
+```
+kubectl run  tmp-shell --rm -i --tty --image nicolaka/netshoot -- /bin/bash
+export ip=`curl -s ifconfig.io`
+curl demo-ingress-basic-auth.default.svc.cluster.local
+curl -k  https://$ip/ -H 'Host: foo.bar.com' -u 'foo:qweasdzxc'
+curl -v -k -u 'foo:qweasdzxc' --resolve foo.bar.com:443:$ip https://foo.bar.com
+```
