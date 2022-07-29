@@ -15,17 +15,17 @@
 
 ```
 kubectl apply -f demo-svc-without-selectors.yaml
-kubectl get svc -n svc-without-selector-app
-kubectl get ep -n svc-without-selector-app
-kubectl get po -n svc-without-selector-app -o wide
+kubectl get svc
+kubectl get ep 
+kubectl get po -o wide
 kubectl delete -f demo-svc-without-selectors.yaml
 ```
 
 ```
 kubectl apply -f demo-svc-with-selectors.yaml
-kubectl get svc -n svc-selector-app
-kubectl get ep -n svc-selector-app
-kubectl get po -n svc-selector-app -o wide
+kubectl get svc
+kubectl get ep
+kubectl get po -o wide
 kubectl delete -f demo-svc-with-selectors.yaml
 ```
 
@@ -33,29 +33,29 @@ kubectl delete -f demo-svc-with-selectors.yaml
 ### Сервисы: Multiport
 
 ```
-kubectl apply -f demo-svc-multiport.yaml
-kubectl get svc -n demo-svc-multiport-app
-kubectl get ep -n demo-svc-multiport-app
-kubectl delete -f demo-svc-multiport.yaml
+kubectl apply -f demo-svc-multi-port.yaml
+kubectl get svc
+kubectl get ep 
+kubectl delete -f demo-svc-multi-port.yaml
 ```
 
 --
 ### Сервисы: СlusterIP
 
 ```
-kubectl apply -f demo-cluster-ip-svc.yaml
-kubectl get svc -n cluster-ip-svc-app cluster-ip-svc-app
-kubectl get ep -n cluster-ip-svc-app cluster-ip-svc-app
-kubectl delete -f demo-cluster-ip-svc.yaml
+kubectl apply -f demo-svc-cluster-ip.yaml
+kubectl get svc
+kubectl get ep
+kubectl delete -f demo-svc-cluster-ip.yaml
 ```
 
 --
 ### Сервисы: NodePort
 ```
-kubectl apply -f demo-node-port-svc.yaml
-kubectl get svc -n node-port-svc-app
-kubectl get ep -n node-port-svc-app
-kubectl delete -f demo-node-port-svc.yaml
+kubectl apply -f demo-svc-node-port.yaml
+kubectl get svc
+kubectl get ep
+kubectl delete -f demo-svc-node-port.yaml
 ```
 
 --
