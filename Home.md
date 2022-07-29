@@ -9,7 +9,6 @@ Welcome to the my k8s-workshop!
 ToDo
 * Workloads workshop
 * Health checks workshop
-* Network & services workshop
 * Storage workshop
 * Policies & Security workshop
 * Monitoring workshop
