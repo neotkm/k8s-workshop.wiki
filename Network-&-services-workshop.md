@@ -83,27 +83,27 @@ status:
 --
 ### Сервисы: ExternalName
 ```
-kubectl apply -f demo-external-name-svc.yaml
-kubectl get svc -n external-name-svc-app
-kubectl get ep -n external-name-svc-app
-kubectl delete -f demo-external-name-svc.yaml
+kubectl apply -f demo-svc-external-name.yaml
+kubectl get svc
+kubectl get ep
+kubectl delete -f demo-svc-external-name.yaml
 ```
 
 --
 ### Сервисы: Headless
 ```
-kubectl apply -f demo-svc-headless-with-selectors.yaml
-kubectl get svc -n svc-headless-selector-app
-kubectl get ep -n svc-headless-selector-app
-kubectl delete -f demo-svc-headless-with-selectors.yaml
+kubectl apply -f demo-svc-headless-with-selector.yaml
+kubectl get svc 
+kubectl get ep 
+kubectl delete -f demo-svc-headless-with-selector.yaml
 ```
 
 --
 ### Сервисы: External IPs
 ```
 kubectl apply -f demo-svc-external-ips.yaml
-kubectl get svc -n demo-svc-external-ips-app
-kubectl get ep -n demo-svc-external-ips-app
+kubectl get svc
+kubectl get ep
 kubectl delete -f demo-svc-external-ips.yaml
 ```
 
