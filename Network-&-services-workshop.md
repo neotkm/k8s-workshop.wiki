@@ -167,3 +167,28 @@ kubectl get po -o wide -w
 ```
 kubectl delete -f https://raw.githubusercontent.com/neotkm/k8s-workshop/main/network-service/demo-ingress.yaml
 ```
+
+***
+
+Ingress на несколько бэков
+```
+kubectl apply -f https://raw.githubusercontent.com/neotkm/k8s-workshop/main/network-service/demo-ingress-2.yaml
+kubectl get svc
+kubectl get ep
+kubectl get ing
+kubectl describe ing demo-ingress-app-2
+```
+
+Запускаем netshoot и курлим из него
+```
+kubectl run  tmp-shell --rm -i --tty --image nicolaka/netshoot -- /bin/bash
+export ip=`curl -s ifconfig.io`
+echo $ip
+curl -v http://$ip/coffee -H 'Host: example.com'
+curl -v http://$ip/tea -H 'Host: example.com'
+
+```
+Удаляем всё
+```
+kubectl delete -f https://raw.githubusercontent.com/neotkm/k8s-workshop/main/network-service/demo-ingress-2.yaml
+```
