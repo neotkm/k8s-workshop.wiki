@@ -1,4 +1,4 @@
-Смотрим, как работают request и limit для RAM
+### Смотрим, как работают request и limit для RAM
 
 Применяем манифест (под не выходит за рамки лимита), проверяем что поды поднялись и смотрим утилизацию:   
 ```
@@ -33,7 +33,7 @@ kubectl delete  po memory-request-limit memory-request-limit-2 memory-request-li
 ```
 ***
 
-Смотрим, как работают request и limit с CPU
+### Смотрим, как работают request и limit с CPU
 
 Применяем манифест, проверяем что поды поднялись:   
 ```
