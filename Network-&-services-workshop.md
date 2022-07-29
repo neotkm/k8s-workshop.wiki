@@ -14,48 +14,48 @@
 ### Сервисы: Without Selector / Selector
 
 ```
-kubectl apply -f demo-svc-without-selectors.yaml
+kubectl apply -f https://raw.githubusercontent.com/neotkm/k8s-workshop/main/network-service/demo-svc-without-selectors.yaml
 kubectl get svc
 kubectl get ep 
 kubectl get po -o wide
-kubectl delete -f demo-svc-without-selectors.yaml
+kubectl delete -f https://raw.githubusercontent.com/neotkm/k8s-workshop/main/network-service/demo-svc-without-selectors.yaml
 ```
 
 ```
-kubectl apply -f demo-svc-with-selectors.yaml
+kubectl apply -f https://raw.githubusercontent.com/neotkm/k8s-workshop/main/network-service/demo-svc-with-selectors.yaml
 kubectl get svc
 kubectl get ep
 kubectl get po -o wide
-kubectl delete -f demo-svc-with-selectors.yaml
+kubectl delete -f https://raw.githubusercontent.com/neotkm/k8s-workshop/main/network-service/demo-svc-with-selectors.yaml
 ```
 
 --
 ### Сервисы: Multiport
 
 ```
-kubectl apply -f demo-svc-multi-port.yaml
+kubectl apply -f https://raw.githubusercontent.com/neotkm/k8s-workshop/main/network-service/demo-svc-multi-port.yaml
 kubectl get svc
 kubectl get ep 
-kubectl delete -f demo-svc-multi-port.yaml
+kubectl delete -f https://raw.githubusercontent.com/neotkm/k8s-workshop/main/network-service/demo-svc-multi-port.yaml
 ```
 
 --
 ### Сервисы: СlusterIP
 
 ```
-kubectl apply -f demo-svc-cluster-ip.yaml
+kubectl apply -f https://raw.githubusercontent.com/neotkm/k8s-workshop/main/network-service/demo-svc-cluster-ip.yaml
 kubectl get svc
 kubectl get ep
-kubectl delete -f demo-svc-cluster-ip.yaml
+kubectl delete -f https://raw.githubusercontent.com/neotkm/k8s-workshop/main/network-service/demo-svc-cluster-ip.yaml
 ```
 
 --
 ### Сервисы: NodePort
 ```
-kubectl apply -f demo-svc-node-port.yaml
+kubectl apply -f https://raw.githubusercontent.com/neotkm/k8s-workshop/main/network-service/demo-svc-node-port.yaml
 kubectl get svc
 kubectl get ep
-kubectl delete -f demo-svc-node-port.yaml
+kubectl delete -f https://raw.githubusercontent.com/neotkm/k8s-workshop/main/network-service/demo-svc-node-port.yaml
 ```
 
 --
@@ -83,28 +83,28 @@ status:
 --
 ### Сервисы: ExternalName
 ```
-kubectl apply -f demo-svc-external-name.yaml
+kubectl apply -f https://raw.githubusercontent.com/neotkm/k8s-workshop/main/network-service/demo-svc-external-name.yaml
 kubectl get svc
 kubectl get ep
-kubectl delete -f demo-svc-external-name.yaml
+kubectl delete -f https://raw.githubusercontent.com/neotkm/k8s-workshop/main/network-service/demo-svc-external-name.yaml
 ```
 
 --
 ### Сервисы: Headless
 ```
-kubectl apply -f demo-svc-headless-with-selector.yaml
+kubectl apply -f https://raw.githubusercontent.com/neotkm/k8s-workshop/main/network-service/demo-svc-headless-with-selector.yaml
 kubectl get svc 
 kubectl get ep 
-kubectl delete -f demo-svc-headless-with-selector.yaml
+kubectl delete -f https://raw.githubusercontent.com/neotkm/k8s-workshop/main/network-service/demo-svc-headless-with-selector.yaml
 ```
 
 --
 ### Сервисы: External IPs
 ```
-kubectl apply -f demo-svc-external-ips.yaml
+kubectl apply -f https://raw.githubusercontent.com/neotkm/k8s-workshop/main/network-service/demo-svc-external-ips.yaml
 kubectl get svc
 kubectl get ep
-kubectl delete -f demo-svc-external-ips.yaml
+kubectl delete -f https://raw.githubusercontent.com/neotkm/k8s-workshop/main/network-service/demo-svc-external-ips.yaml
 ```
 
 --
@@ -117,7 +117,7 @@ kubectl delete -f demo-svc-external-ips.yaml
 Таким образом, на первые два запроса мы можем нацелить livenessProbe и readinessProbe, а через остальные - управлять на лету состоянием контейнеров и проверять как k8s реагирует на успех или провал проверок
 
 ```
-kubectl apply -f demo-ingress.yaml
+kubectl apply -f https://raw.githubusercontent.com/neotkm/k8s-workshop/main/network-service/demo-ingress.yaml
 kubectl get svc
 kubectl get ep
 kubectl get ing
@@ -165,5 +165,5 @@ kubectl get po -o wide -w
 
 Удаляем всё
 ```
-kubectl delete -f demo-ingress.yaml
+kubectl delete -f https://raw.githubusercontent.com/neotkm/k8s-workshop/main/network-service/demo-ingress.yaml
 ```
