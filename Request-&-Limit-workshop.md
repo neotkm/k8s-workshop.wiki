@@ -31,6 +31,7 @@ kubectl describe po memory-request-limit-3
 ```
 kubectl delete  po memory-request-limit memory-request-limit-2 memory-request-limit-2-2 memory-request-limit-3
 ```
+***
 
 Смотрим, как работают request и limit с CPU
 
@@ -40,7 +41,6 @@ kubectl apply -f https://raw.githubusercontent.com/neotkm/k8s-workshop/main/requ
 kubectl get po
 ```
 
-***
 Смотрим утилизацию CPU, несколько раз выполняя 
 ```
 kubectl top pods
